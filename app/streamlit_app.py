@@ -99,9 +99,10 @@ def main():
         col_a, col_b, col_c = st.columns(3)
         col_a.metric("Lead Score", f"{score}/100")
         col_b.metric("Tier", tier)
-        col_c.metric("Conversion Probability", f"{prob:.1%}")
+        col_c.metric("Raw Model Output", f"{prob:.1%}")
 
         st.progress(score / 100)
+        st.caption("The model uses class balancing, so this output is a ranking signal, not a calibrated probability. This demo uses the original model, which includes last-call duration.")
 
         if score >= 80:
             st.success("Hot lead - prioritize immediate outreach.")
